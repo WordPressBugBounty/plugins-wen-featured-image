@@ -2,9 +2,10 @@
 Contributors: wenthemes
 Donate link: https://wenthemes.com
 Tags: image, featured image, admin, media, upload, images,
-Requires at least: 4.0
-Tested up to: 6.9
-Stable tag: 2.0
+Requires at least: 5.9
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +62,13 @@ Nice, make a post on the [Support Forum](http://wordpress.org/support/plugin/wen
 2. Plugin Settings
 
 == Changelog ==
+
+= 2.1 - Dec 03 2026 =
+* Fixed a security issue where the featured image add, change and remove actions did not confirm the user could edit the target post.
+* Removed the logged-out (nopriv) access to those actions so only signed-in users with edit permission can use them.
+* Hardened request handling in the admin listing filter.
+* Updated the settings page sidebar links to HTTPS and made its text translatable.
+* Compatibility testing with WordPress version 7.2.
 
 = 2.0 - Mar 25 2026 =
 * Fix: Load text domain

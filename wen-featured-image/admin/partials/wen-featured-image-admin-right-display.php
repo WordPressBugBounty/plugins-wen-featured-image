@@ -4,19 +4,38 @@ if (! defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
 
+$wfi_themes = array(
+	'Education Hub' => 'https://wenthemes.com/item/wordpress-themes/education-hub/',
+	'Photo Perfect' => 'https://wenthemes.com/item/wordpress-themes/photo-perfect/',
+	'Travel Eye'    => 'https://wenthemes.com/item/wordpress-themes/travel-eye/',
+	'Restaurantz'   => 'https://wenthemes.com/item/wordpress-themes/restaurantz/',
+	'Trade Line'    => 'https://wenthemes.com/item/wordpress-themes/trade-line/',
+	'WEN Business'  => 'https://wenthemes.com/item/wordpress-themes/wen-business/',
+	'WEN Corporate' => 'https://wenthemes.com/item/wordpress-themes/wen-corporate/',
+	'WEN Associate' => 'https://wenthemes.com/item/wordpress-themes/wen-associate/',
+);
+
+$wfi_plugins = array(
+	'WEN Logo Slider'        => 'https://wenthemes.com/item/wordpress-plugins/wen-logo-slider/',
+	'WEN Skill Charts'       => 'https://wenthemes.com/item/wordpress-plugins/wen-skill-charts/',
+	'WEN Featured Image'     => 'https://wenthemes.com/item/wordpress-plugins/wen-featured-image/',
+	'WEN Map Marker'         => 'https://wenthemes.com/item/wordpress-plugins/wen-map-marker/',
+	'WEN Responsive Columns' => 'https://wenthemes.com/item/wordpress-plugins/wen-responsive-columns/',
+	'WEN Call To Action'     => 'https://wenthemes.com/item/wordpress-plugins/wen-call-to-action/',
+);
 ?>
 
 <div class="meta-box-sortables">
 
 	<div class="postbox">
 
-		<h3><span>Help &amp; Support</span></h3>
+		<h3><span><?php esc_html_e('Help & Support', 'wen-featured-image'); ?></span></h3>
 		<div class="inside">
 			<ul>
-				<li><strong>Questions, bugs or great ideas?</strong></li>
-				<li><a href="http://wordpress.org/support/plugin/wen-featured-image" target="_blank">Visit our plugin support page</a></li>
-				<li><strong>Wanna help make this plugin better?</strong></li>
-				<li><a href="http://wordpress.org/support/view/plugin-reviews/wen-featured-image" target="_blank">Review and rate this plugin on WordPress.org</a></li>
+				<li><strong><?php esc_html_e('Questions, bugs or great ideas?', 'wen-featured-image'); ?></strong></li>
+				<li><a href="<?php echo esc_url('https://wordpress.org/support/plugin/wen-featured-image'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Visit our plugin support page', 'wen-featured-image'); ?></a></li>
+				<li><strong><?php esc_html_e('Wanna help make this plugin better?', 'wen-featured-image'); ?></strong></li>
+				<li><a href="<?php echo esc_url('https://wordpress.org/support/plugin/wen-featured-image/reviews/'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Review and rate this plugin on WordPress.org', 'wen-featured-image'); ?></a></li>
 			</ul>
 		</div> <!-- .inside -->
 
@@ -27,28 +46,20 @@ if (! defined('ABSPATH')) {
 <div class="meta-box-sortables">
 	<div class="postbox">
 
-		<h3><span>Our Themes and Plugins</span></h3>
+		<h3><span><?php esc_html_e('Our Themes and Plugins', 'wen-featured-image'); ?></span></h3>
 		<div class="inside">
-			<h4>WordPress Themes</h4>
+			<h4><?php esc_html_e('WordPress Themes', 'wen-featured-image'); ?></h4>
 			<ul>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/education-hub/" target="_blank">Education Hub</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/photo-perfect/" target="_blank">Photo Perfect</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/travel-eye/" target="_blank">Travel Eye</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/restaurantz/" target="_blank">Restaurantz</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/trade-line/" target="_blank">Trade Line</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/wen-business/" target="_blank">WEN Business</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/wen-corporate/" target="_blank">WEN Corporate</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-themes/wen-associate/" target="_blank">WEN Associate</a></li>
+				<?php foreach ($wfi_themes as $wfi_label => $wfi_url) : ?>
+					<li><a href="<?php echo esc_url($wfi_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($wfi_label); ?></a></li>
+				<?php endforeach; ?>
 			</ul>
 
-			<h4>WordPress Plugins</h4>
+			<h4><?php esc_html_e('WordPress Plugins', 'wen-featured-image'); ?></h4>
 			<ul>
-				<li><a href="http://wenthemes.com/item/wordpress-plugins/wen-logo-slider/" target="_blank">WEN Logo Slider</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-plugins/wen-skill-charts/" target="_blank">WEN Skill Charts</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-plugins/wen-featured-image/" target="_blank">WEN Featured Image</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-plugins/wen-map-marker/" target="_blank">WEN Map Marker</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-plugins/wen-responsive-columns/" target="_blank">WEN Responsive Columns</a></li>
-				<li><a href="http://wenthemes.com/item/wordpress-plugins/wen-call-to-action/" target="_blank">WEN Call To Action</a></li>
+				<?php foreach ($wfi_plugins as $wfi_label => $wfi_url) : ?>
+					<li><a href="<?php echo esc_url($wfi_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($wfi_label); ?></a></li>
+				<?php endforeach; ?>
 			</ul>
 		</div> <!-- .inside -->
 

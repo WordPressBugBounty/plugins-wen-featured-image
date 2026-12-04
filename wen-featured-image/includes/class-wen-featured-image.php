@@ -206,15 +206,12 @@ class Wen_Featured_Image
 			}
 		}
 
-		// AJAX handling
+		// AJAX handling (authenticated only; each handler also enforces edit_post capability).
 		// Add
-		$this->loader->add_action('wp_ajax_nopriv_wfi-add-featured-image', $plugin_admin, 'ajax_add_featured_image');
 		$this->loader->add_action('wp_ajax_wfi-add-featured-image', $plugin_admin, 'ajax_add_featured_image');
 		// Remove
-		$this->loader->add_action('wp_ajax_nopriv_wfi-remove-featured-image', $plugin_admin, 'ajax_remove_featured_image');
 		$this->loader->add_action('wp_ajax_wfi-remove-featured-image', $plugin_admin, 'ajax_remove_featured_image');
 		// Change
-		$this->loader->add_action('wp_ajax_nopriv_wfi-change-featured-image', $plugin_admin, 'ajax_change_featured_image');
 		$this->loader->add_action('wp_ajax_wfi-change-featured-image', $plugin_admin, 'ajax_change_featured_image');
 
 		// Template filtering

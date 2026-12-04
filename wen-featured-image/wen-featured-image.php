@@ -4,9 +4,12 @@
  * Plugin Name: WEN Featured Image
  * Plugin URI: https://wenthemes.com/item/wordpress-plugins/wen-featured-image/
  * Description: Add featured image column in listings. You can easily add/change/remove featured image from the listing page.
- * Version: 2.0
+ * Version: 2.1
  * Author: WEN Themes
  * Author URI: https://wenthemes.com
+ * Requires at least: 5.9
+ * Requires PHP:      7.4
+ * Tested up to:      7.2
  * License: GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: wen-featured-image
@@ -20,7 +23,7 @@ if ( ! defined( 'WPINC' ) ) {
 
 // Define
 define( 'WEN_FEATURED_IMAGE_NAME', 'WEN Featured Image' );
-define( 'WEN_FEATURED_IMAGE_VERSION', '2.0' );
+define( 'WEN_FEATURED_IMAGE_VERSION', '2.1' );
 define( 'WEN_FEATURED_IMAGE_SLUG', 'wen-featured-image' );
 define( 'WEN_FEATURED_IMAGE_BASENAME', basename( dirname( __FILE__ ) ) );
 define( 'WEN_FEATURED_IMAGE_BASE_FILE', plugin_basename( __FILE__ ) );

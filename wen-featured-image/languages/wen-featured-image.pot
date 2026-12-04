@@ -117,3 +117,35 @@ msgstr ""
 #: ../admin/partials/wen-featured-image-admin-display.php:62
 msgid "Save Changes"
 msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:32
+msgid "Help & Support"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:35
+msgid "Questions, bugs or great ideas?"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:36
+msgid "Visit our plugin support page"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:37
+msgid "Wanna help make this plugin better?"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:38
+msgid "Review and rate this plugin on WordPress.org"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:49
+msgid "Our Themes and Plugins"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:51
+msgid "WordPress Themes"
+msgstr ""
+
+#: ../admin/partials/wen-featured-image-admin-right-display.php:58
+msgid "WordPress Plugins"
+msgstr ""

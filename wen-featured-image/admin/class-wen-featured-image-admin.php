@@ -220,16 +220,18 @@ class Wen_Featured_Image_Admin
     {
 
         // Validate now
-        $input['required_message'] = sanitize_text_field($input['required_message']);
+        $input['required_message'] = isset($input['required_message']) ? sanitize_text_field($input['required_message']) : '';
         if (empty($input['required_message'])) {
             $input['required_message'] = __('Featured Image is required to publish.', 'wen-featured-image');
         }
+        $message_before = isset($input['message_before']) ? $input['message_before'] : '';
+        $message_after  = isset($input['message_after']) ? $input['message_after'] : '';
         if (current_user_can('unfiltered_html')) {
-            $input['message_before'] = $input['message_before'];
-            $input['message_after']  = $input['message_after'];
+            $input['message_before'] = $message_before;
+            $input['message_after']  = $message_after;
         } else {
-            $input['message_before'] = stripslashes(wp_filter_post_kses(addslashes($input['message_before'])));
-            $input['message_after']  = stripslashes(wp_filter_post_kses(addslashes($input['message_after'])));
+            $input['message_before'] = stripslashes(wp_filter_post_kses(addslashes($message_before)));
+            $input['message_after']  = stripslashes(wp_filter_post_kses(addslashes($message_after)));
         }
 
         // CPTS
@@ -504,7 +506,7 @@ class Wen_Featured_Image_Admin
 
         $prev_data = '';
         if ($attachment_id) {
-            $prev_data = ' data-previous_attachment="' . $attachment_id . '" ';
+            $prev_data = ' data-previous_attachment="' . esc_attr($attachment_id) . '" ';
         }
         $change_html = '<a href="#"  data-post="' . esc_attr($post->ID) . '" data-uploader_title="' . __('Select Image', 'wen-featured-image') . '" data-uploader_button_text="' . __('Set As Featured', 'wen-featured-image') . '" class="wfi-btn-change" ' . $nonce_data . $prev_data .  (($attachment_id) ? '' : ' style="display:none;" ') . '><span class="dashicons dashicons-update"></span></a>';
         $value       = str_replace('{{change}}', $change_html, $value);
@@ -548,8 +550,8 @@ class Wen_Featured_Image_Admin
         $output = array();
         $output['status'] = 0;
 
-        $post_id       = absint($_POST['post_id']);
-        $attachment_ID = absint($_POST['attachment_ID']);
+        $post_id       = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $attachment_ID = isset($_POST['attachment_ID']) ? absint($_POST['attachment_ID']) : 0;
         if ($post_id < 1 || $attachment_ID < 0) {
             wp_send_json($output);
         }
@@ -557,6 +559,11 @@ class Wen_Featured_Image_Admin
         // Check nonce
         $nonce_check = check_ajax_referer('wfi-add-' . $post_id, 'security', false);
         if (true != $nonce_check) {
+            wp_send_json($output);
+        }
+
+        // Check capability for this specific post
+        if (! current_user_can('edit_post', $post_id)) {
             wp_send_json($output);
         }
 
@@ -580,8 +587,8 @@ class Wen_Featured_Image_Admin
         $output = array();
         $output['status'] = 0;
 
-        $post_id       = absint($_POST['post_id']);
-        $attachment_ID = absint($_POST['attachment_ID']);
+        $post_id       = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $attachment_ID = isset($_POST['attachment_ID']) ? absint($_POST['attachment_ID']) : 0;
         if ($post_id < 1 || $attachment_ID < 0) {
             wp_send_json($output);
         }
@@ -589,6 +596,11 @@ class Wen_Featured_Image_Admin
         // Check nonce
         $nonce_check = check_ajax_referer('wfi-change-' . $post_id, 'security', false);
         if (true != $nonce_check) {
+            wp_send_json($output);
+        }
+
+        // Check capability for this specific post
+        if (! current_user_can('edit_post', $post_id)) {
             wp_send_json($output);
         }
 
@@ -612,7 +624,7 @@ class Wen_Featured_Image_Admin
         $output = array();
         $output['status'] = 0;
 
-        $post_id       = absint($_POST['post_id']);
+        $post_id       = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
 
         if ($post_id < 1) {
             wp_send_json($output);
@@ -621,6 +633,11 @@ class Wen_Featured_Image_Admin
         // Check nonce
         $nonce_check = check_ajax_referer('wfi-delete-' . $post_id, 'security', false);
         if (true != $nonce_check) {
+            wp_send_json($output);
+        }
+
+        // Check capability for this specific post
+        if (! current_user_can('edit_post', $post_id)) {
             wp_send_json($output);
         }
 
@@ -651,13 +668,13 @@ class Wen_Featured_Image_Admin
         }
 
         // Message Before
-        $message_before = $this->options['message_before'];
+        $message_before = isset($this->options['message_before']) ? $this->options['message_before'] : '';
         if (! empty($message_before)) {
             $message_before = sprintf('<div class="wfi-message-before">%s</div>', $message_before);
             $html = $message_before .  $html;
         }
         // Message After
-        $message_after = $this->options['message_after'];
+        $message_after = isset($this->options['message_after']) ? $this->options['message_after'] : '';
         if (! empty($message_after)) {
             $message_after = sprintf('<div class="wfi-message-after">%s</div>', $message_after);
             $html .= $message_after;
@@ -797,15 +814,17 @@ class Wen_Featured_Image_Admin
         global $wpdb, $typenow;
 
         $allowed = array();
-        foreach ($this->options['image_column_cpt'] as $post_type => $val) {
-            $allowed[] = $val;
+        if (! empty($this->options['image_column_cpt']) && is_array($this->options['image_column_cpt'])) {
+            foreach ($this->options['image_column_cpt'] as $post_type => $val) {
+                $allowed[] = $val;
+            }
         }
         if (! in_array($typenow,  $allowed)) {
             return;
         }
         $selected_now = '';
         if (isset($_GET['filter-wfi'])) {
-            $selected_now = esc_attr($_GET['filter-wfi']);
+            $selected_now = sanitize_text_field(wp_unslash($_GET['filter-wfi']));
         }
         echo '<select name="filter-wfi" id="filter-wfi">';
         echo '<option value="" >' . esc_html__('Show All', 'wen-featured-image') . '</option>';
@@ -826,8 +845,10 @@ class Wen_Featured_Image_Admin
         $qv = &$query->query_vars;
 
         $allowed = array();
-        foreach ($this->options['image_column_cpt'] as $post_type => $val) {
-            $allowed[] = $val;
+        if (! empty($this->options['image_column_cpt']) && is_array($this->options['image_column_cpt'])) {
+            foreach ($this->options['image_column_cpt'] as $post_type => $val) {
+                $allowed[] = $val;
+            }
         }
 
         if (is_admin() && $pagenow == 'edit.php' && in_array($typenow,  $allowed)) {
@@ -835,9 +856,11 @@ class Wen_Featured_Image_Admin
             if (! isset($qv['meta_query'])) {
                 $qv['meta_query'] = array();
             }
-            if (!empty($_GET['filter-wfi'])) {
+            if (! empty($_GET['filter-wfi'])) {
 
-                if ('yes' == $_GET['filter-wfi']) {
+                $filter_wfi = sanitize_text_field(wp_unslash($_GET['filter-wfi']));
+
+                if ('yes' == $filter_wfi) {
                     $qv['meta_query'][] = array(
                         'key'     => '_thumbnail_id',
                         'compare' => '>',
@@ -845,7 +868,7 @@ class Wen_Featured_Image_Admin
                     );
                 } // end if yes
 
-                if ('no' == $_GET['filter-wfi']) {
+                if ('no' == $filter_wfi) {
                     $qv['meta_query'][] = array(
                         'key'     => '_thumbnail_id',
                         'compare' => 'NOT EXISTS',
